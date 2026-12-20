@@ -8,17 +8,24 @@ public record LoginRequest(
     [Required] string Password
 );
 
+public record GoogleLoginRequest(
+    [Required] string IdToken
+);
+
 public record RegisterRequest(
     [Required, MaxLength(150)] string FullName,
-    [Required, EmailAddress, MaxLength(150)] string Email,
+    [Required, EmailAddress, MaxLength(255)] string Email,
     [Required, MinLength(6)] string Password,
-    UserRole Role = UserRole.Student
+    [MaxLength(20)] string? Phone = null,
+    UserRole Role = UserRole.STUDENT
 );
 
 public record UserDto(
-    int Id,
+    long Id,
+    long? CompanyId,
     string FullName,
     string Email,
+    string? Phone,
     string Role,
     bool IsActive
 );

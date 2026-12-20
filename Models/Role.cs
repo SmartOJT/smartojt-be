@@ -1,14 +1,14 @@
 namespace SmartOJT.API.Models;
 
 /// <summary>
-/// Các vai trò chính thức trong hệ thống SmartOJT (Guest truy cập public không cần đăng nhập).
+/// Khớp với ENUM('ADMIN', 'OJT_COORDINATOR', 'LECTURER', 'COMPANY_REP', 'MENTOR', 'STUDENT') trong smartojt-docs.
 /// </summary>
 public enum UserRole
 {
-    Student = 1,
-    CompanyRep = 2,
-    Mentor = 3,
-    Lecturer = 4,
-    OjtCoordinator = 5,
-    Administrator = 6
+    ADMIN,
+    OJT_COORDINATOR,
+    LECTURER,
+    COMPANY_REP,
+    MENTOR,
+    STUDENT
 }
