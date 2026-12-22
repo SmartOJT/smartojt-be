@@ -15,7 +15,7 @@ public record GoogleLoginRequest(
 public record RegisterRequest(
     [Required, MaxLength(150)] string FullName,
     [Required, EmailAddress, MaxLength(255)] string Email,
-    [Required, MinLength(6)] string Password,
+    [Required, MinLength(8), RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#^()_\-+=])[A-Za-z\d@$!%*?&#^()_\-+=]{8,}$", ErrorMessage = "Password must be at least 8 characters and include uppercase, lowercase, number, and special character.")] string Password,
     [MaxLength(20)] string? Phone = null,
     UserRole Role = UserRole.STUDENT
 );
